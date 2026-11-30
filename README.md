@@ -31,7 +31,7 @@ In „New World“ wurde die positionsunabhängige Menüfunktion in Java 26.3 an
 ### Implementierte Funktionen
 
 - Jede Endertruhe zeigt das ProjectX-Menü in ihrem nativen 3×9-Inventar. Ein Goldbarren öffnet die Bank, ein Smaragd den Stammesshop und ein Buch den Fortschritt. Alle freien Menüslots enthalten unbenannte schwarze Glasscheiben.
-- Die Bank öffnet sich in derselben Truhe und bietet alle 27 persönlichen Endertruhenplätze. Schließen und erneuter Rechtsklick führen zur Übersicht zurück. Während einer Menüseite sichert das Pack den Bankbestand anhand der Spieler-UUID im Weltspeicher. Es prüft die Kopie vor und nach der Wiederherstellung.
+- Die Bank öffnet sich in derselben Truhe und bietet 26 persönliche Lagerplätze. Der Zurück-Pfeil rechts unten führt zur Übersicht und bleibt ein Menü-Item. Liegt dort ein echtes Item, verschiebt das Pack es in ein freies Lagerfach. Bei 27 belegten Fächern bleibt der Bestand erhalten und der Pfeil erscheint, sobald ein Platz frei wird. Während einer Menüseite sichert das Pack den Bankbestand anhand der Spieler-UUID im Weltspeicher. Es prüft die Kopie vor und nach der Wiederherstellung.
 - Stammesshop und Fortschritt haben Inventarseiten mit Zurück-Pfeil. Sortiment, Käufe und Fortschrittswerte folgen mit den jeweiligen Mechaniken.
 
 ### Zu bearbeitende Funktionen
@@ -60,7 +60,7 @@ In „New World“ wurde die positionsunabhängige Menüfunktion in Java 26.3 an
 
 1. Prüfe mit `/datapack list enabled`, ob `file/ProjectX` aktiv ist. Lade Änderungen mit `/reload`.
 2. Platziere eine beliebige Endertruhe. Die Menüfunktion gilt für bestehende und neu platzierte Endertruhen ohne Einrichtung. Beim Aktualisieren räumt das Pack die markierten Hilfsentitäten der alten Stationslogik beim Laden ihrer Chunks auf.
-3. Rechtsklicke die Truhe, wähle den Goldbarren und verschiebe einen Stapel zwischen Bank und Spielerinventar. Schließe die Truhe und öffne sie erneut. Die Übersicht erscheint wieder.
+3. Rechtsklicke die Truhe, wähle den Goldbarren und verschiebe einen Stapel zwischen Bank und Spielerinventar. Klicke den Pfeil rechts unten und öffne die Bank erneut. Prüfe, dass der Bestand erhalten bleibt und der Pfeil weder am Cursor noch im Spielerinventar liegt. In Java 26.3 wurde außerdem geprüft, dass ein mit dem Pfeil getauschtes Item in ein freies Bankfach verschoben wird.
 4. Prüfe im Mehrspieler, ob zwei Spieler gleichzeitig getrennte Lager benutzen können. Verlasse den Server mit geöffneter Übersicht und prüfe nach der Rückkehr den persönlichen Bestand.
 
 Wird die Truhe auf einer Menüseite geschlossen, bleibt der persönliche Bestand im Weltspeicher gesichert. Beim nächsten Öffnen einer Endertruhe verarbeitet das Pack die alte Sitzung und zeigt wieder die Übersicht. Vor der Deaktivierung können Admins offene Sicherungen mit `/data get storage projectx:enderchest backups` prüfen und bei angemeldeten Spielern mit `/execute as @a[tag=projectx.ender_menu] at @s run function projectx:enderchest/restore` wiederherstellen.

@@ -1,0 +1,27 @@
+execute unless items entity @s enderchest.0 * run return run function projectx:enderchest/bank/move_to {slot:0}
+execute unless items entity @s enderchest.1 * run return run function projectx:enderchest/bank/move_to {slot:1}
+execute unless items entity @s enderchest.2 * run return run function projectx:enderchest/bank/move_to {slot:2}
+execute unless items entity @s enderchest.3 * run return run function projectx:enderchest/bank/move_to {slot:3}
+execute unless items entity @s enderchest.4 * run return run function projectx:enderchest/bank/move_to {slot:4}
+execute unless items entity @s enderchest.5 * run return run function projectx:enderchest/bank/move_to {slot:5}
+execute unless items entity @s enderchest.6 * run return run function projectx:enderchest/bank/move_to {slot:6}
+execute unless items entity @s enderchest.7 * run return run function projectx:enderchest/bank/move_to {slot:7}
+execute unless items entity @s enderchest.8 * run return run function projectx:enderchest/bank/move_to {slot:8}
+execute unless items entity @s enderchest.9 * run return run function projectx:enderchest/bank/move_to {slot:9}
+execute unless items entity @s enderchest.10 * run return run function projectx:enderchest/bank/move_to {slot:10}
+execute unless items entity @s enderchest.11 * run return run function projectx:enderchest/bank/move_to {slot:11}
+execute unless items entity @s enderchest.12 * run return run function projectx:enderchest/bank/move_to {slot:12}
+execute unless items entity @s enderchest.13 * run return run function projectx:enderchest/bank/move_to {slot:13}
+execute unless items entity @s enderchest.14 * run return run function projectx:enderchest/bank/move_to {slot:14}
+execute unless items entity @s enderchest.15 * run return run function projectx:enderchest/bank/move_to {slot:15}
+execute unless items entity @s enderchest.16 * run return run function projectx:enderchest/bank/move_to {slot:16}
+execute unless items entity @s enderchest.17 * run return run function projectx:enderchest/bank/move_to {slot:17}
+execute unless items entity @s enderchest.18 * run return run function projectx:enderchest/bank/move_to {slot:18}
+execute unless items entity @s enderchest.19 * run return run function projectx:enderchest/bank/move_to {slot:19}
+execute unless items entity @s enderchest.20 * run return run function projectx:enderchest/bank/move_to {slot:20}
+execute unless items entity @s enderchest.21 * run return run function projectx:enderchest/bank/move_to {slot:21}
+execute unless items entity @s enderchest.22 * run return run function projectx:enderchest/bank/move_to {slot:22}
+execute unless items entity @s enderchest.23 * run return run function projectx:enderchest/bank/move_to {slot:23}
+execute unless items entity @s enderchest.24 * run return run function projectx:enderchest/bank/move_to {slot:24}
+execute unless items entity @s enderchest.25 * run return run function projectx:enderchest/bank/move_to {slot:25}
+return 0
