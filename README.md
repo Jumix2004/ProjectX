@@ -26,13 +26,13 @@
 
 ## Arbeitsstand
 
-In „New World“ steht die ProjectX-Menütruhe bei `-5 56 10` und die persönliche Banktruhe direkt daneben bei `-6 56 10`. Der Mehrspieler-Test mit Spielern ohne OP-Rechte steht aus.
+In „New World“ steht die ProjectX-Endertruhe bei `-5 56 10`. In Java 26.3 wurden Rechtsklick, Seitenwechsel, Rückkehr zur Übersicht, Bankbedienung und Wiederherstellung eines gelagerten Items nach erneutem Öffnen geprüft. Auch ein versehentlich in einen Menüslot gelegtes Item blieb erhalten. Verbindungsabbruch und gleichzeitige Nutzung durch mehrere Spieler ohne OP-Rechte stehen als Tests aus.
 
 ### Implementierte Funktionen
 
-- Fest platzierte ProjectX-Endertruhe mit einem 3×9-Menü im Inventarstil. Ein Bündel steht für die Bank, ein Smaragd für den Stammesshop und ein Buch für den Fortschritt. Unbelegte Plätze zeigen schwarze Glas-Symbole ohne Namen oder Aktion. Ein Rechtsklick auf die Menütruhe wird von einer Interaktionsentität erfasst.
-- Persönliche Bank als normale Endertruhe mit 27 Fächern, Drag-and-drop und Shift-Klick. Die Bankseite verweist auf die daneben platzierte Banktruhe, die der Spieler per Rechtsklick öffnet. Bereits eingelagerte Items bleiben im persönlichen Vanilla-Endertruheninventar erhalten.
-- Eigene Menüseiten für Stammesshop und Fortschritt. Sortiment, Käufe und Fortschrittswerte folgen mit den jeweiligen Mechaniken.
+- Fest platzierte ProjectX-Endertruhe mit ihrem nativen 3×9-Inventar. Ein Goldbarren öffnet die Bank, ein Smaragd den Stammesshop und ein Buch den Fortschritt. Alle freien Menüslots enthalten unbenannte schwarze Glasscheiben.
+- Die Bank öffnet sich in derselben Truhe und bietet alle 27 persönlichen Endertruhenplätze. Schließen und erneuter Rechtsklick führen zur Übersicht zurück. Während einer Menüseite sichert das Pack den Bankbestand anhand der Spieler-UUID im Weltspeicher. Es prüft die Kopie vor und nach der Wiederherstellung.
+- Stammesshop und Fortschritt haben Inventarseiten mit Zurück-Pfeil. Sortiment, Käufe und Fortschrittswerte folgen mit den jeweiligen Mechaniken.
 
 ### Zu bearbeitende Funktionen
 
@@ -40,7 +40,7 @@ In „New World“ steht die ProjectX-Menütruhe bei `-5 56 10` und die persönl
 | --- | --- | --- |
 | Stammzugehörigkeit | Spieler einem Stamm zuordnen und den passenden Storystrang und Shop verfügbar machen | Regeln offen |
 | Endertruhen-Menü | Eine fest platzierte Custom-Endertruhe als Zugang zu Bank, Stammesshop und Fortschrittsanzeige | Einzelspieler geprüft. Ohne OP im Mehrspieler testen |
-| Bank | Persönliches Inventar zur Itemablage | Vanilla-Endertruheninventar mit 27 Fächern. Getrennte Bestände mit zwei Spielern testen |
+| Bank | Persönliches Inventar zur Itemablage | Einzelspieler geprüft. Getrennte Bestände und Wiederherstellung nach Verbindungsabbruch testen |
 | Stammesshop | Jeder Stamm erhält ein passendes Sortiment mit kaufbaren Items | Zahlung direkt mit farmbaren Items. Konkrete Items, Preise und Sortiment offen |
 | Statistik und Fortschritt | Persönliche, stammweite und serverweite Werte erfassen und anzeigen | Scoreboards sind eine Idee von Julian. Zu erfassende Werte und Speicherregeln sind offen |
 | Story und Ressourcen | Ressourcen in Fortschritt für Stammesgeschichten und das gemeinsame Ziel umsetzen | NPC-Einstieg und erste Block-Collection festgelegt. Konflikt und konkrete Ziele offen |
@@ -58,10 +58,12 @@ In „New World“ steht die ProjectX-Menütruhe bei `-5 56 10` und die persönl
 
 ## Endertruhe testen
 
-1. Prüfe mit `/datapack list enabled`, ob `file/ProjectX` aktiv ist. Aktiviere es bei Bedarf mit `/datapack enable "file/ProjectX"` und öffne die Welt danach neu. Minecraft 26.3 hat die neuen Dialoge beim Weltstart geladen. Starte die Welt auch nach Änderungen an den Dialogdateien neu.
-2. Registriere eine Menütruhe mit `/execute positioned <x> <y> <z> run function projectx:enderchest/place`. Platziere eine normale Endertruhe als Bank daneben.
-3. Rechtsklicke die Menütruhe. Prüfe, ob die drei Item-Symbole ihre Seiten öffnen und die schwarzen Felder beim Anklicken keine Aktion auslösen. Öffne dann die Banktruhe und verschiebe einen Stapel per Shift-Klick oder Ziehen hin und zurück.
-4. Prüfe mit einem zweiten Spieler, ob jeder nur auf seine eigenen Fächer zugreift. Prüfe auch, ob Bank, Stammesshop und Fortschritt mit einem Spieler ohne OP-Rechte erreichbar sind.
+1. Prüfe mit `/datapack list enabled`, ob `file/ProjectX` aktiv ist. Lade Änderungen mit `/reload`.
+2. Registriere eine ProjectX-Endertruhe mit `/execute positioned <x> <y> <z> run function projectx:enderchest/place`. Beim Aktualisieren werden alte Interaktionsentitäten beim Laden ihres Chunks automatisch in Marker umgewandelt.
+3. Rechtsklicke die Truhe, wähle den Goldbarren und verschiebe einen Stapel zwischen Bank und Spielerinventar. Schließe die Truhe und öffne sie erneut. Die Übersicht erscheint wieder.
+4. Prüfe im Mehrspieler, ob zwei Spieler gleichzeitig getrennte Lager benutzen können. Verlasse den Server mit geöffneter Übersicht und prüfe nach der Rückkehr den persönlichen Bestand.
+
+Beim Verlassen des Truhenbereichs oder Öffnen einer anderen Endertruhe stellt das Pack den persönlichen Bestand wieder her. Vor der Deaktivierung können Admins offene Sicherungen mit `/data get storage projectx:enderchest backups` prüfen und bei angemeldeten Spielern mit `/execute as @a[tag=projectx.ender_menu] at @s run function projectx:enderchest/restore` wiederherstellen.
 
 Die Testwelt verwendet den Git-Arbeitsordner unter `New World/datapacks/ProjectX` direkt.
 
