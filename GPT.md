@@ -1,0 +1,60 @@
+# Projektgedächtnis – Minecraft-Datapack
+
+## Spielidee
+
+- Eigenständiger, inkrementeller Story-Spielmodus für Julians Community. Minecraft dient als Spielplattform. Vorbilder sind Minecraft Elements und Stone Attack von SparkOfPhoenix.
+- Die Handlung spielt in einem Fantasy-Setting. Eine Bevölkerung aus verschiedenen Stämmen steht vor einem gemeinsamen Problem. Spieler sammeln Ressourcen, erzielen Fortschritte und treiben damit ihren jeweiligen Storystrang voran.
+- Fortschritt soll persönlich, pro Stamm und serverweit erfasst werden. Konkrete Ziele, Auslöser, Zahlen, Belohnungen und Rückmeldungen entstehen beim Entwurf der jeweiligen Funktionen.
+- Abnahmeziel ist eine abgeschlossene Handlung, die sich rund spielen lässt und möglichst wenige Fehler enthält.
+
+## Bestätigter Spieleinstieg
+
+1. Ein NPC führt neue Spieler in den Spielmodus ein.
+2. Die erste Collection dreht sich um einen sammelbaren Block. Spieler können den gesammelten Block verwenden, um ihre Basis zu bauen. Alle Stämme nutzen für die erste Collection denselben Steinbruch. Der Spielstart findet außerhalb des Steinbruchs statt. Der genaue Startort und der Weg zum Steinbruch sind offen. Er zählt nicht zum persönlichen Farming-Space-Limit. Vorgeschlagen sind Bruchstein und magisch nachwachsende Abbaublöcke.
+3. Erfüllte Ziele schalten weitere Funktionen frei und bringen die Handlung voran.
+4. Eine fest platzierte Custom-Endertruhe öffnet beim Interagieren das Menü.
+5. Die Bank ist ein persönliches Inventar zur Itemablage. Jeder Spieler hat sein eigenes Lager. Im Stammesshop bezahlen Spieler direkt mit farmbaren Items. Welche Items als Zahlungsmittel dienen, wird später festgelegt.
+
+## Spielumgebung
+
+- Minecraft Java Edition, Release 26.3 laut Julian. Ziel ist ein Survival-Server für rund 20 Spieler ohne verpflichtende Client-Mods.
+- Eine Dimension reicht als Ausgangspunkt. Eigene Dimensionen kommen infrage, wenn die Story oder die Stämme sie brauchen.
+- Die Zielwelt wird separat gebaut. NPC-Standorte und weitere Kartenpositionen werden später festgelegt. „New World“ in der ATLauncher-Instanz „ProjectX“ dient als Testwelt.
+- Spieltexte sind auf Deutsch (Deutschland). Ein Ressourcenpaket ist möglich. Assets liegen derzeit noch nicht vor.
+- Eigene Items, NPCs und Boss-Mobs kommen infrage. Änderungen an Vanilla-Inhalten sind möglich, soweit ein Datapack sie umsetzen kann.
+- Julian möchte die wichtigsten technischen Zusammenhänge verstehen, um bei der Fehlersuche mitarbeiten zu können.
+
+## Arbeitsstand
+
+Die Anforderungen sind aufgenommen. Die Mechaniken werden gemeinsam entworfen. Die Umsetzung hat noch nicht begonnen.
+
+### Implementierte Funktionen
+
+- Noch keine.
+
+### Zu bearbeitende Funktionen
+
+| Funktion | Ziel | Stand |
+| --- | --- | --- |
+| Stammzugehörigkeit | Spieler einem Stamm zuordnen und den passenden Storystrang und Shop verfügbar machen | Regeln offen |
+| Endertruhen-Menü | Eine fest platzierte Custom-Endertruhe als Zugang zu Bank, Stammesshop und Fortschrittsanzeige | Menüaufbau offen |
+| Bank | Persönliches Inventar zur Itemablage | Kapazität und Entnahmeregeln offen |
+| Stammesshop | Jeder Stamm erhält ein passendes Sortiment mit kaufbaren Items | Zahlung direkt mit farmbaren Items. Konkrete Items, Preise und Sortiment offen |
+| Statistik und Fortschritt | Persönliche, stammweite und serverweite Werte erfassen und anzeigen | Scoreboards sind eine Idee von Julian. Zu erfassende Werte und Speicherregeln sind offen |
+| Story und Ressourcen | Ressourcen in Fortschritt für Stammesgeschichten und das gemeinsame Ziel umsetzen | NPC-Einstieg und erste Block-Collection festgelegt. Konflikt und konkrete Ziele offen |
+| Erste Block-Collection | Einen sammelbaren Baublock für die Basis verfügbar machen und den Sammelfortschritt erfassen | Ein Steinbruch für alle Stämme. Der Spielstart liegt außerhalb des Steinbruchs. Blocktyp, Regeneration und Zählregeln offen |
+| Farming Spaces | Jeder Spieler hat ein eigenes Limit für Farming Spaces | Höhe des Limits und Art der persönlichen Plätze offen. Der gemeinsame Steinbruch liegt außerhalb des persönlichen Limits |
+| Kartenintegration | NPCs und weitere Kartenpunkte in der späteren Custom-Welt platzieren | Positionen folgen mit der Karte |
+
+## Weitere offene Entscheidungen
+
+- Gemeinsames Problem, Anzahl und Identität der Stämme, Stammwahl und Zusammenarbeit
+- Blocktyp, Regeneration und Freischaltung der ersten Collection sowie die nächste freigeschaltete Funktion. Inhalt und Geltungsbereich des ersten Ziels werden später festgelegt.
+- Packname und Namespace
+- Verhalten beim Tod, beim Wiedereinstieg, bei Stammwechseln und bei Updates oder Entfernung des Packs
+- Admin-Befehle, Berechtigungen und Reset-Verhalten bei konkretem Bedarf
+- Git-Entwicklung und Synchronisierung mit dem Weltordner. Julian beschreibt „New World“ als mit GitHub verbunden und möchte später eine Anleitung. Git wird nach den offenen Spielfragen behandelt.
+
+## Pflege
+
+Zu Beginn weiterer Arbeiten am Datapack diese Datei lesen. Bestätigte Entscheidungen, offene Aufgaben und den Fortschritt nach jedem relevanten Arbeitsschritt aktualisieren. Implementierte Funktionen erst nach tatsächlicher Umsetzung in die entsprechende Liste eintragen. Prüfergebnisse und bekannte Fehler ergänzen, sobald es welche gibt.
