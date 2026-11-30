@@ -2,37 +2,215 @@
   "type": "minecraft:multi_action",
   "title": "ProjectX-Endertruhe",
   "pause": false,
-  "body": [
-    {
-      "type": "minecraft:plain_message",
-      "contents": "Wähle einen Bereich."
-    }
-  ],
-  "columns": 1,
+  "after_action": "none",
+  "columns": 9,
   "actions": [
     {
-      "label": "Bank",
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "atlas": "minecraft:items",
+        "sprite": "minecraft:item/bundle"
+      },
+      "tooltip": "Bank",
+      "width": 20,
       "action": {
         "type": "minecraft:show_dialog",
         "dialog": "projectx:bank"
       }
     },
     {
-      "label": "Stammesshop",
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "atlas": "minecraft:items",
+        "sprite": "minecraft:item/emerald"
+      },
+      "tooltip": "Stammesshop",
+      "width": 20,
       "action": {
         "type": "minecraft:show_dialog",
         "dialog": "projectx:shop"
       }
     },
     {
-      "label": "Fortschritt",
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "atlas": "minecraft:items",
+        "sprite": "minecraft:item/book"
+      },
+      "tooltip": "Fortschritt",
+      "width": 20,
       "action": {
         "type": "minecraft:show_dialog",
         "dialog": "projectx:progress"
       }
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
+    },
+    {
+      "label": {
+        "object": "atlas",
+        "sprite": "minecraft:block/black_stained_glass"
+      },
+      "width": 20
     }
-  ],
-  "exit_action": {
-    "label": "Schließen"
-  }
+  ]
 }
