@@ -30,7 +30,7 @@ In „New World“ wurde die positionsunabhängige Menüfunktion in Java 26.3 an
 
 ### Implementierte Funktionen
 
-- Jede Endertruhe zeigt das ProjectX-Menü in ihrem nativen 3×9-Inventar. Ein Goldbarren öffnet die Bank, ein Smaragd den Stammesshop und ein Buch den Fortschritt. Alle freien Menüslots enthalten unbenannte schwarze Glasscheiben.
+- Jede Endertruhe zeigt das ProjectX-Menü in ihrem nativen 3×9-Inventar. Ein Goldbarren öffnet die Bank, ein Smaragd den Stammesshop und ein Buch den Fortschritt. Die Hauptseite verwendet unbenannte graue Glasscheiben, Stammesshop und Fortschritt verwenden unbenannte schwarze Glasscheiben.
 - Die Bank öffnet sich in derselben Truhe und bietet 26 persönliche Lagerplätze. Der Zurück-Pfeil rechts unten führt zur Übersicht und bleibt ein Menü-Item. Liegt dort ein echtes Item, verschiebt das Pack es in ein freies Lagerfach. Bei 27 belegten Fächern bleibt der Bestand erhalten und der Pfeil erscheint, sobald ein Platz frei wird. Während einer Menüseite sichert das Pack den Bankbestand anhand der Spieler-UUID im Weltspeicher. Es prüft die Kopie vor und nach der Wiederherstellung.
 - Stammesshop und Fortschritt haben Inventarseiten mit Zurück-Pfeil. Sortiment, Käufe und Fortschrittswerte folgen mit den jeweiligen Mechaniken.
 

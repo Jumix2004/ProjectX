@@ -9,7 +9,6 @@ execute if score @s px.ec_page matches 1 unless items entity @s enderchest.15 *[
 execute if score @s px.ec_page matches 2..3 unless items entity @s enderchest.22 *[minecraft:custom_data~{projectx_ender_menu:1b}] run return run function projectx:enderchest/click_home
 execute unless items entity @s player.cursor *[minecraft:custom_data~{projectx_ender_menu:1b}] unless items entity @s hotbar.* *[minecraft:custom_data~{projectx_ender_menu:1b}] unless items entity @s inventory.* *[minecraft:custom_data~{projectx_ender_menu:1b}] unless items entity @s weapon.offhand *[minecraft:custom_data~{projectx_ender_menu:1b}] if function projectx:enderchest/full_menu run return 0
 function projectx:enderchest/cleanup
-scoreboard players operation @s px.ec_refresh = @s px.ec_page
+execute if score @s px.ec_page matches 2 run return run function projectx:enderchest/page/shop
+execute if score @s px.ec_page matches 3 run return run function projectx:enderchest/page/progress
 function projectx:enderchest/page/home
-execute if score @s px.ec_refresh matches 2 run function projectx:enderchest/page/shop
-execute if score @s px.ec_refresh matches 3 run function projectx:enderchest/page/progress
