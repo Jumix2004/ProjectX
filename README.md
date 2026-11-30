@@ -26,19 +26,21 @@
 
 ## Arbeitsstand
 
-Die Anforderungen sind aufgenommen. Die Mechaniken werden gemeinsam entworfen. Die Umsetzung hat noch nicht begonnen.
+Die erste Version der ProjectX-Endertruhe ist in Minecraft Java 26.3 getestet. In „New World“ öffnet die vorhandene Truhe bei `-5 56 10` das Menü. Rechtsklick, Navigation sowie Einlagerung und Entnahme eines Testitems wurden im Einzelspieler geprüft. Der Mehrspieler-Test mit Spielern ohne OP-Rechte steht aus.
 
 ### Implementierte Funktionen
 
-- Noch keine.
+- Fest platzierte ProjectX-Endertruhe mit einem Minecraft-Dialog für Bank, Stammesshop und Fortschritt. Der Rechtsklick wird von einer Interaktionsentität an der Truhe erfasst.
+- Persönliche Bank mit neun Fächern. Einlagern verschiebt den ganzen Stapel aus der Haupthand in ein freies Fach. Zum Entnehmen muss die Haupthand leer sein. Die Fächer entsprechen den ersten neun Slots des eigenen Vanilla-Endertruheninventars und sind auch über normale Endertruhen zugänglich.
+- Eigene Menüseiten für Stammesshop und Fortschritt. Sortiment, Käufe und Fortschrittswerte folgen mit den jeweiligen Mechaniken.
 
 ### Zu bearbeitende Funktionen
 
 | Funktion | Ziel | Stand |
 | --- | --- | --- |
 | Stammzugehörigkeit | Spieler einem Stamm zuordnen und den passenden Storystrang und Shop verfügbar machen | Regeln offen |
-| Endertruhen-Menü | Eine fest platzierte Custom-Endertruhe als Zugang zu Bank, Stammesshop und Fortschrittsanzeige | Menüaufbau offen |
-| Bank | Persönliches Inventar zur Itemablage | Kapazität und Entnahmeregeln offen |
+| Endertruhen-Menü | Eine fest platzierte Custom-Endertruhe als Zugang zu Bank, Stammesshop und Fortschrittsanzeige | Einzelspieler geprüft. Ohne OP im Mehrspieler testen |
+| Bank | Persönliches Inventar zur Itemablage | Einlagerung und Entnahme im Einzelspieler geprüft. Getrennte Bestände mit zwei Spielern testen |
 | Stammesshop | Jeder Stamm erhält ein passendes Sortiment mit kaufbaren Items | Zahlung direkt mit farmbaren Items. Konkrete Items, Preise und Sortiment offen |
 | Statistik und Fortschritt | Persönliche, stammweite und serverweite Werte erfassen und anzeigen | Scoreboards sind eine Idee von Julian. Zu erfassende Werte und Speicherregeln sind offen |
 | Story und Ressourcen | Ressourcen in Fortschritt für Stammesgeschichten und das gemeinsame Ziel umsetzen | NPC-Einstieg und erste Block-Collection festgelegt. Konflikt und konkrete Ziele offen |
@@ -50,10 +52,18 @@ Die Anforderungen sind aufgenommen. Die Mechaniken werden gemeinsam entworfen. D
 
 - Gemeinsames Problem, Anzahl und Identität der Stämme, Stammwahl und Zusammenarbeit
 - Blocktyp, Regeneration und Freischaltung der ersten Collection sowie die nächste freigeschaltete Funktion. Inhalt und Geltungsbereich des ersten Ziels werden später festgelegt.
-- Packname und Namespace
+- Packname ProjectX, technischer Namespace `projectx`
 - Verhalten beim Tod, beim Wiedereinstieg, bei Stammwechseln und bei Updates oder Entfernung des Packs
 - Admin-Befehle, Berechtigungen und Reset-Verhalten bei konkretem Bedarf
-- Git-Entwicklung und Synchronisierung mit dem Weltordner. Julian beschreibt „New World“ als mit GitHub verbunden und möchte später eine Anleitung. Git wird nach den offenen Spielfragen behandelt.
+
+## Endertruhe testen
+
+1. Prüfe mit `/datapack list enabled`, ob `file/ProjectX` aktiv ist. Aktiviere es bei Bedarf mit `/datapack enable "file/ProjectX"` und öffne die Welt danach neu. Minecraft 26.3 hat die neuen Dialoge beim Weltstart geladen. Starte die Welt auch nach Änderungen an den Dialogdateien neu.
+2. Wähle einen freien Block neben dir und führe zum Beispiel `/execute positioned ~1 ~ ~ run function projectx:enderchest/place` aus. Anstelle der relativen Position kannst du die Koordinaten eines freien Blocks oder einer vorhandenen Endertruhe angeben.
+3. Rechtsklicke die Truhe und öffne die Bank. Lege mit einem Stapel in der Haupthand etwas in ein leeres Fach. Öffne die Bank erneut und entnimm den Stapel mit leerer Haupthand.
+4. Prüfe mit einem zweiten Spieler, ob jeder nur auf seine eigenen Fächer zugreift. Prüfe auch, ob Bank, Stammesshop und Fortschritt mit einem Spieler ohne OP-Rechte erreichbar sind.
+
+Die Testwelt verwendet den Git-Arbeitsordner unter `New World/datapacks/ProjectX` direkt.
 
 ## Pflege
 

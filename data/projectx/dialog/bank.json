@@ -1,0 +1,150 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Persönliche Bank",
+  "pause": false,
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Einlagern bewegt den Stapel aus deiner Haupthand in ein freies Fach. Zum Entnehmen brauchst du eine leere Haupthand."
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Fach 1 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 1"
+      }
+    },
+    {
+      "label": "Fach 1 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -1"
+      }
+    },
+    {
+      "label": "Fach 2 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 2"
+      }
+    },
+    {
+      "label": "Fach 2 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -2"
+      }
+    },
+    {
+      "label": "Fach 3 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 3"
+      }
+    },
+    {
+      "label": "Fach 3 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -3"
+      }
+    },
+    {
+      "label": "Fach 4 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 4"
+      }
+    },
+    {
+      "label": "Fach 4 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -4"
+      }
+    },
+    {
+      "label": "Fach 5 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 5"
+      }
+    },
+    {
+      "label": "Fach 5 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -5"
+      }
+    },
+    {
+      "label": "Fach 6 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 6"
+      }
+    },
+    {
+      "label": "Fach 6 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -6"
+      }
+    },
+    {
+      "label": "Fach 7 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 7"
+      }
+    },
+    {
+      "label": "Fach 7 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -7"
+      }
+    },
+    {
+      "label": "Fach 8 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 8"
+      }
+    },
+    {
+      "label": "Fach 8 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -8"
+      }
+    },
+    {
+      "label": "Fach 9 · Einlagern",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set 9"
+      }
+    },
+    {
+      "label": "Fach 9 · Entnehmen",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger px.bank set -9"
+      }
+    },
+    {
+      "label": "Zurück",
+      "action": {
+        "type": "minecraft:show_dialog",
+        "dialog": "projectx:enderchest"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Schließen"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "ProjectX-Endertruhe",
+  "pause": false,
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Wähle einen Bereich."
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": "Bank",
+      "action": {
+        "type": "minecraft:show_dialog",
+        "dialog": "projectx:bank"
+      }
+    },
+    {
+      "label": "Stammesshop",
+      "action": {
+        "type": "minecraft:show_dialog",
+        "dialog": "projectx:shop"
+      }
+    },
+    {
+      "label": "Fortschritt",
+      "action": {
+        "type": "minecraft:show_dialog",
+        "dialog": "projectx:progress"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Schließen"
+  }
+}
