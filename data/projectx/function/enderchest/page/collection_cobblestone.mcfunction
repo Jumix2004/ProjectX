@@ -1,0 +1,1 @@
+$item replace entity @s enderchest.13 with minecraft:cobblestone[minecraft:custom_data={projectx_ender_menu:1b},minecraft:item_name={text:"Cobblestone"},minecraft:lore=[{text:"Abgebaut: $(count)",color:"gray",italic:false}]]

@@ -30,6 +30,8 @@ In „New World“ wurde die positionsunabhängige Menüfunktion in Java 26.3 an
 
 ### Implementierte Funktionen
 
+- Gemeinsamer Cobblestone-Testblock im Steinbruch bei `-2 56 10` in der Oberwelt von „New World“. Nach dem Abbau erscheint er nach 30 Spielticks (1,5 Sekunden bei 20 TPS) erneut. Ein gültiger Abbau mit Spitzhacke gibt einen normalen Cobblestone-Drop, `+1` auf dem persönlichen Scoreboard `px.cobblestone` und `+1` Minecraft-XP-Level. Die Abbau-Loot-Tabelle versieht ein kurzlebiges Signal mit der Spieler-UUID, damit nur der tatsächliche Abbauer die Belohnung erhält.
+- Der persönliche Cobblestone-Zähler steht in der Endertruhe unter **Fortschritt → Collections → Cobblestone** im Tooltip.
 - Jede Endertruhe zeigt das ProjectX-Menü in ihrem nativen 3×9-Inventar. Ein Goldbarren öffnet die Bank, ein Smaragd den Stammesshop und ein Buch den Fortschritt. Hauptseite, Stammesshop und Fortschritt verwenden unbenannte graue Glasscheiben.
 - Die Bank öffnet sich in derselben Truhe und bietet 26 persönliche Lagerplätze. Der Zurück-Pfeil rechts unten führt zur Übersicht und bleibt ein Menü-Item. Liegt dort ein echtes Item, verschiebt das Pack es in ein freies Lagerfach. Bei 27 belegten Fächern bleibt der Bestand erhalten und der Pfeil erscheint, sobald ein Platz frei wird. Während einer Menüseite sichert das Pack den Bankbestand anhand der Spieler-UUID im Weltspeicher. Es prüft die Kopie vor und nach der Wiederherstellung.
 - Stammesshop und Fortschritt haben Inventarseiten mit Zurück-Pfeil. Sortiment, Käufe und Fortschrittswerte folgen mit den jeweiligen Mechaniken.
@@ -44,14 +46,14 @@ In „New World“ wurde die positionsunabhängige Menüfunktion in Java 26.3 an
 | Stammesshop | Jeder Stamm erhält ein passendes Sortiment mit kaufbaren Items | Zahlung direkt mit farmbaren Items. Konkrete Items, Preise und Sortiment offen |
 | Statistik und Fortschritt | Persönliche, stammweite und serverweite Werte erfassen und anzeigen | Scoreboards sind eine Idee von Julian. Zu erfassende Werte und Speicherregeln sind offen |
 | Story und Ressourcen | Ressourcen in Fortschritt für Stammesgeschichten und das gemeinsame Ziel umsetzen | NPC-Einstieg und erste Block-Collection festgelegt. Konflikt und konkrete Ziele offen |
-| Erste Block-Collection | Einen sammelbaren Baublock für die Basis verfügbar machen und den Sammelfortschritt erfassen | Ein Steinbruch für alle Stämme. Der Spielstart liegt außerhalb des Steinbruchs. Blocktyp, Regeneration und Zählregeln offen |
+| Erste Block-Collection | Einen sammelbaren Baublock für die Basis verfügbar machen und den Sammelfortschritt erfassen | Ein Cobblestone-Testblock mit persönlichem Zähler, Respawn und XP-Level umgesetzt. Ausgestaltung für die spätere Karte und NPC-Freischaltung offen |
 | Farming Spaces | Jeder Spieler hat ein eigenes Limit für Farming Spaces | Höhe des Limits und Art der persönlichen Plätze offen. Der gemeinsame Steinbruch liegt außerhalb des persönlichen Limits |
 | Kartenintegration | NPCs und weitere Kartenpunkte in der späteren Custom-Welt platzieren | Positionen folgen mit der Karte |
 
 ## Weitere offene Entscheidungen
 
 - Gemeinsames Problem, Anzahl und Identität der Stämme, Stammwahl und Zusammenarbeit
-- Blocktyp, Regeneration und Freischaltung der ersten Collection sowie die nächste freigeschaltete Funktion. Inhalt und Geltungsbereich des ersten Ziels werden später festgelegt.
+- Freischaltung der ersten Collection und die nächste freigeschaltete Funktion. Inhalt und Geltungsbereich des ersten Ziels werden später festgelegt.
 - Packname ProjectX, technischer Namespace `projectx`
 - Verhalten beim Tod, beim Wiedereinstieg, bei Stammwechseln und bei Updates oder Entfernung des Packs
 - Admin-Befehle, Berechtigungen und Reset-Verhalten bei konkretem Bedarf
@@ -66,6 +68,12 @@ In „New World“ wurde die positionsunabhängige Menüfunktion in Java 26.3 an
 Wird die Truhe auf einer Menüseite geschlossen, bleibt der persönliche Bestand im Weltspeicher gesichert. Beim nächsten Öffnen einer Endertruhe verarbeitet das Pack die alte Sitzung und zeigt wieder die Übersicht. Vor der Deaktivierung können Admins offene Sicherungen mit `/data get storage projectx:enderchest backups` prüfen und bei angemeldeten Spielern mit `/execute as @a[tag=projectx.ender_menu] at @s run function projectx:enderchest/restore` wiederherstellen.
 
 Die Testwelt verwendet den Git-Arbeitsordner unter `New World/datapacks/ProjectX` direkt.
+
+## Steinbruch testen
+
+Der Testblock steht in der Oberwelt bei `-2 56 10` nahe der Endertruhe. Die Funktion `/function projectx:quarry/setup` richtet ihn in einem geladenen Chunk ein. Mit dem festen Teststandort sind Einrichtung und Zusatzpool in der Cobblestone-Loot-Tabelle verknüpft.
+
+Baue den Steinbruchblock im Survival-Modus mit einer Spitzhacke ab. Prüfe den Respawn und den Levelzuwachs. Öffne anschließend die Endertruhe und halte den Mauszeiger unter **Fortschritt → Collections** auf den Cobblestone. Regulärer Cobblestone an anderen Positionen trägt nichts zu dieser Collection bei.
 
 ## Pflege
 
