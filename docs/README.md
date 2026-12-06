@@ -4,6 +4,8 @@ Diese Übersicht führt zu allen 39 Minecraft-Funktionen des Datapacks. Jede Sei
 
 [Projektübersicht und Testanleitungen](../README.md)
 
+[Storyentwurf mit dem Abschnitt „Der Weg zum Boss“](../ProjectX-Corruption.md)
+
 ## System
 
 - [Scoreboards und Speicher initialisieren](system/load.md) · `load`

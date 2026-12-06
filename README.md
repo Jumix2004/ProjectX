@@ -5,7 +5,7 @@ Die technische Dokumentation liegt im [Ordner `docs/`](docs/).
 ## Spielidee
 
 - Eigenständiger, inkrementeller Story-Spielmodus für Julians Community. Minecraft dient als Spielplattform. Vorbilder sind Minecraft Elements und Stone Attack von SparkOfPhoenix.
-- Nach dem Absturz eines fremden Schiffs breitet sich der Sternenfluch aus. Vier ehemals verfeindete Völker bündeln ihre Fähigkeiten und Handwerke, um die Ausbreitung einzudämmen und gemeinsam gegen die Fremden zu bestehen. Der ausführliche Storyentwurf steht in `ProjectX-Corruption.md` im Ordner der Testwelt.
+- Nach dem Absturz eines fremden Schiffs breitet sich der Sternenfluch aus. Vier ehemals verfeindete Völker bündeln ihre Fähigkeiten und Handwerke, um die Ausbreitung einzudämmen und gemeinsam gegen die Fremden zu bestehen.
 - Fortschritt soll persönlich, pro Stamm und serverweit erfasst werden. Konkrete Ziele, Auslöser, Zahlen, Belohnungen und Rückmeldungen entstehen beim Entwurf der jeweiligen Funktionen.
 - Abnahmeziel ist eine abgeschlossene Handlung, die sich rund spielen lässt und möglichst wenige Fehler enthält.
 
